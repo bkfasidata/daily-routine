@@ -9,10 +9,10 @@ import { getXpRules } from "@/features/gamification/lib/profile-rules";
 import type { ActiveQuest } from "@/features/gamification/lib/quests";
 
 export const DEFAULT_CATEGORIES: Array<{ kind: CategoryKind; vi: string; en: string; color: string; icon: string }> = [
-  { kind: "personal", vi: "Cá nhân", en: "Personal", color: "#8b5cf6", icon: "user" },
-  { kind: "work", vi: "Công ty", en: "Work", color: "#3b82f6", icon: "briefcase" },
-  { kind: "study", vi: "Học tập", en: "Study", color: "#f59e0b", icon: "graduation-cap" },
-  { kind: "health", vi: "Sức khỏe", en: "Health", color: "#10b981", icon: "heart-pulse" },
+  { kind: "personal", vi: "Cá nhân", en: "Personal", color: "#8b6cc9", icon: "user" },
+  { kind: "work", vi: "Công ty", en: "Work", color: "#5b93d9", icon: "briefcase" },
+  { kind: "study", vi: "Học tập", en: "Study", color: "#f0973f", icon: "graduation-cap" },
+  { kind: "health", vi: "Sức khỏe", en: "Health", color: "#6baa75", icon: "heart-pulse" },
 ];
 
 /**

@@ -155,7 +155,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh">
       {/* sidebar: tablet + desktop */}
-      <aside className="sticky top-0 hidden h-dvh w-20 shrink-0 flex-col border-r border-border bg-card/60 px-3 py-5 backdrop-blur md:flex xl:w-60">
+      <aside className="sticky top-0 hidden h-dvh w-20 shrink-0 flex-col border-r border-border bg-card px-3 py-5 md:flex xl:w-60">
         <Link href="/" className="mb-6 flex items-center gap-2 px-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.svg" alt="" className="size-9" />
@@ -168,11 +168,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href={href}
               className={cn(
                 "relative flex items-center justify-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground xl:justify-start",
-                isActive(path, href) && "text-foreground",
+                isActive(path, href) && "text-primary",
               )}
               title={t(key)}
             >
-              {isActive(path, href) && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-muted" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+              {isActive(path, href) && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-sage-soft" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
               <I className="relative size-5" />
               <span className="relative hidden xl:inline">{t(key)}</span>
             </Link>
@@ -184,7 +184,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-background/80 px-4 py-3 backdrop-blur md:px-8">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 bg-background/85 px-4 py-3 backdrop-blur md:px-8">
           <Link href="/" className="flex items-center gap-2 md:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icon.svg" alt="" className="size-8" />

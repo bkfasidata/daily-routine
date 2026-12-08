@@ -5,7 +5,7 @@ export function ProgressRing({
   value,
   size = 120,
   stroke = 12,
-  color = "var(--color-primary)",
+  color = "var(--sage)",
   children,
   label,
 }: {
@@ -23,7 +23,7 @@ export function ProgressRing({
   return (
     <div className="relative inline-grid place-items-center" style={{ width: size, height: size }} role="progressbar" aria-valuenow={Math.round(v * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="currentColor" strokeWidth={stroke} fill="none" className="text-muted" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="currentColor" strokeWidth={stroke} fill="none" className="text-black/[0.06] dark:text-white/10" />
         <motion.circle
           cx={size / 2}
           cy={size / 2}

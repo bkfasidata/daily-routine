@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { format } from "date-fns";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { BookOpen, CalendarClock, Dumbbell, Flame, Gift, Languages, ListTodo, Plus, Repeat, Snowflake, StickyNote, Target, Timer, Trash2, Trophy, Zap } from "lucide-react";
+import { BookOpen, CalendarClock, Dumbbell, Flame, Gift, Languages, Leaf, ListTodo, Plus, Repeat, Snowflake, StickyNote, Target, Timer, Trash2, Trophy, Zap } from "lucide-react";
 import { BentoCard } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
@@ -95,32 +95,37 @@ export function Dashboard() {
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-6 lg:grid-cols-12">
       {/* greeting */}
-      <BentoCard className="relative col-span-2 overflow-hidden md:col-span-6 lg:col-span-6" delay={0}>
-        <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-primary/15 blur-3xl" />
+      <BentoCard className="relative col-span-2 overflow-hidden border-transparent! bg-stone-soft shadow-none! md:col-span-6 lg:col-span-6" delay={0}>
         <p className="text-sm capitalize text-muted-foreground">{format(now, "EEEE, d MMMM yyyy", { locale: loc })}</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-          {greet}
-          {name ? `, ${name}` : ""} 👋
-        </h1>
-        <p className="mt-1 font-mono text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">{format(now, "HH:mm")}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button size="sm" onClick={() => openQuick("task")}>
-            <ListTodo /> {t("quick.task")}
-          </Button>
-          <Button size="sm" variant="secondary" onClick={() => openQuick("note")}>
-            <StickyNote /> {t("quick.note")}
-          </Button>
-          <Button size="sm" variant="secondary" onClick={() => openQuick("habit")}>
-            <Repeat /> {t("quick.habit")}
-          </Button>
-          <Button size="sm" variant="secondary" onClick={() => openQuick("time")}>
-            <Timer /> {t("quick.time")}
-          </Button>
+        <div className="flex items-end justify-between gap-3">
+          <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
+            {greet}
+            {name ? `, ${name}` : ""}
+          </h1>
+          <p className="font-semibold tabular-nums text-muted-foreground sm:text-lg">{format(now, "HH:mm")}</p>
+        </div>
+        <p className="mt-1 flex items-center gap-1.5 text-muted-foreground">
+          {t("dash.tagline")} <Leaf className="size-4 text-sage" />
+        </p>
+        <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3">
+          {(
+            [
+              { k: "task", icon: ListTodo, bg: "bg-lavender", fg: "text-lavender-fg" },
+              { k: "note", icon: StickyNote, bg: "bg-sky-soft", fg: "text-sky-fg" },
+              { k: "habit", icon: Repeat, bg: "bg-sage-soft", fg: "text-sage-fg" },
+              { k: "time", icon: Timer, bg: "bg-peach", fg: "text-peach-fg" },
+            ] as const
+          ).map(({ k, icon: I, bg, fg }) => (
+            <button key={k} onClick={() => openQuick(k)} className={cn("flex flex-col items-center gap-2 rounded-2xl px-1 py-3 text-xs font-medium transition hover:brightness-[0.97] active:scale-[0.97] sm:text-sm", bg)}>
+              <I className={cn("size-6", fg)} strokeWidth={1.75} />
+              <span className="truncate">{t(`quick.${k}`)}</span>
+            </button>
+          ))}
         </div>
       </BentoCard>
 
       {/* daily goal */}
-      <BentoCard className="col-span-1 items-center justify-center p-4 sm:p-5 md:col-span-3 lg:col-span-3" delay={0.04} title={t("dash.dailyGoal")} icon={<Target />}>
+      <BentoCard className="col-span-1 items-center justify-center border-transparent! bg-sage-soft p-4 shadow-none! sm:p-5 md:col-span-3 lg:col-span-3" delay={0.04} title={t("dash.dailyGoal")} icon={<Target />}>
         <div className="flex flex-1 flex-col items-center justify-center gap-2">
           <ProgressRing value={pct} size={112} stroke={11} label={t("dash.dailyGoal")}>
             <div>
@@ -135,7 +140,7 @@ export function Dashboard() {
       </BentoCard>
 
       {/* streak */}
-      <BentoCard className="col-span-1 p-4 sm:p-5 md:col-span-3 lg:col-span-3" delay={0.08} title={t("dash.streak")} icon={<Flame className="text-orange-500" />}>
+      <BentoCard className="col-span-1 border-transparent! bg-peach p-4 shadow-none! sm:p-5 md:col-span-3 lg:col-span-3" delay={0.08} title={t("dash.streak")} icon={<Flame className="text-peach-fg" />}>
         <div className="flex flex-1 flex-col justify-between gap-3">
           <p className="text-4xl font-bold tabular-nums sm:text-5xl">
             {c.streak.current}

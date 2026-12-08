@@ -45,7 +45,7 @@ export function CalendarView() {
     return agenda(data.tasks, data.occurrences, range.from, range.to)
       .filter((a) => filter === "all" || (a.task.category_id ?? "none") === filter)
       .map((a) => {
-        const color = (a.task.category_id && cats.get(a.task.category_id)?.color) || "#5b5bf0";
+        const color = (a.task.category_id && cats.get(a.task.category_id)?.color) || "#4e8a59";
         return {
           id: a.key,
           title: a.task.title,

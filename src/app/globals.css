@@ -4,33 +4,57 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f6f6f8;
-  --foreground: #16161d;
+  /* soft, calm palette shared with the Zen meditation app */
+  --background: #fafaf8;
+  --foreground: #1c1f23;
   --card: #ffffff;
-  --card-foreground: #16161d;
-  --muted: #eeeef2;
-  --muted-foreground: #6b6b7b;
-  --border: #e4e4ea;
-  --primary: #5b5bf0;
+  --card-foreground: #1c1f23;
+  --muted: #f3f5f2;
+  --muted-foreground: #6b7075;
+  --border: #eef0ee;
+  --primary: #4e8a59;
   --primary-foreground: #ffffff;
-  --ring: #5b5bf0;
-  --c-personal: #8b5cf6;
-  --c-work: #3b82f6;
-  --c-study: #f59e0b;
-  --c-health: #10b981;
+  --ring: #6baa75;
+  --sage: #6baa75;
+  --soft-shadow: 0 4px 16px rgba(28, 31, 35, 0.06);
+  /* pastel tiles: background / icon colour */
+  --lavender-bg: #f5f1fb;
+  --lavender-fg: #8b6cc9;
+  --sky-bg: #eff5fd;
+  --sky-fg: #5b93d9;
+  --sage-bg: #f1f6f1;
+  --sage-fg: #5e9c69;
+  --peach-bg: #fdf4ee;
+  --peach-fg: #e08a36;
+  --stone-bg: #f7f5f4;
+  --c-personal: #8b6cc9;
+  --c-work: #5b93d9;
+  --c-study: #f0973f;
+  --c-health: #6baa75;
 }
 
 .dark {
-  --background: #0b0b10;
-  --foreground: #ececf1;
-  --card: #15151c;
-  --card-foreground: #ececf1;
-  --muted: #22222c;
-  --muted-foreground: #9a9aab;
-  --border: #26262f;
-  --primary: #7c7cff;
-  --primary-foreground: #0b0b10;
-  --ring: #7c7cff;
+  --background: #101312;
+  --foreground: #e9ece9;
+  --card: #181c1a;
+  --card-foreground: #e9ece9;
+  --muted: #222825;
+  --muted-foreground: #9ba39d;
+  --border: #262c29;
+  --primary: #7fbf89;
+  --primary-foreground: #0f1a12;
+  --ring: #7fbf89;
+  --sage: #7fbf89;
+  --soft-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --lavender-bg: #221d2c;
+  --lavender-fg: #b59ae6;
+  --sky-bg: #1a2330;
+  --sky-fg: #86b4ea;
+  --sage-bg: #1b261d;
+  --sage-fg: #8fcb98;
+  --peach-bg: #2c2119;
+  --peach-fg: #f3ac6a;
+  --stone-bg: #1e211f;
 }
 
 @theme inline {
@@ -44,6 +68,17 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-ring: var(--ring);
+  --color-sage: var(--sage);
+  --color-lavender: var(--lavender-bg);
+  --color-lavender-fg: var(--lavender-fg);
+  --color-sky-soft: var(--sky-bg);
+  --color-sky-fg: var(--sky-fg);
+  --color-sage-soft: var(--sage-bg);
+  --color-sage-fg: var(--sage-fg);
+  --color-peach: var(--peach-bg);
+  --color-peach-fg: var(--peach-fg);
+  --color-stone-soft: var(--stone-bg);
+  --shadow-soft: var(--soft-shadow);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 

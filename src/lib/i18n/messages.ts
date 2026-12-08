@@ -42,6 +42,7 @@ const vi = {
   greet: { morning: "Chào buổi sáng", afternoon: "Chào buổi chiều", evening: "Chào buổi tối", night: "Khuya rồi" },
   quick: { title: "Thêm nhanh", task: "Công việc", habit: "Thói quen", time: "Ghi thời gian", note: "Ghi chú" },
   dash: {
+    tagline: "Từng bước nhỏ, mỗi ngày",
     schedule: "Lịch hôm nay",
     noSchedule: "Hôm nay chưa có lịch theo giờ.",
     todo: "Cần làm",
@@ -558,7 +559,7 @@ const en: Messages = {
   greet: { morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening", night: "Up late" },
   quick: { title: "Quick add", task: "Task", habit: "Habit", time: "Log time", note: "Note" },
   dash: {
-    schedule: "Today's schedule", noSchedule: "Nothing scheduled by time today.", todo: "To do", noTodo: "All clear. Add a task to get started.",
+    tagline: "Small steps, every day", schedule: "Today's schedule", noSchedule: "Nothing scheduled by time today.", todo: "To do", noTodo: "All clear. Add a task to get started.",
     dailyGoal: "Today's goal", dailyGoalHint: "tasks and habits done", streak: "Day streak", longest: "Longest", freezes: "Streak Freeze",
     totalXp: "Total XP", level: "Level", toNext: "to next level", time: "Time today", gym: "Gym", reading: "Reading", english: "English",
     goals: "Goals", noGoals: "No weekly, monthly or yearly goals yet.", addGoal: "Add goal", activity7: "7-day activity", activity30: "30 days",
