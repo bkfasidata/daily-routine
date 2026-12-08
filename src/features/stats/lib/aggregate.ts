@@ -1,6 +1,7 @@
 import { dateRange, minutesBetween, periodRange, toDateKey } from "@/lib/dates";
-import type { Book, Category, Goal, Habit, HabitLog, ReadingSession, Task, TaskOccurrence, TimeLog, XpEvent } from "@/lib/types";
+import type { Book, Category, EnProgress, FlashcardReview, Goal, Habit, HabitLog, ReadingSession, Task, TaskOccurrence, TimeLog, XpEvent } from "@/lib/types";
 import { isLogDone } from "@/features/habits/lib/habit-logic";
+import { lessonsDoneIn, wordsLearnedIn } from "@/features/english/lib/stats";
 
 export interface AppData {
   tasks: Task[];
@@ -14,6 +15,8 @@ export interface AppData {
   restDates: Set<string>;
   books: Book[];
   readingSessions: ReadingSession[];
+  flashcardReviews?: FlashcardReview[];
+  enProgress?: EnProgress[];
 }
 
 export function xpByDay(events: XpEvent[], days: string[]): { date: string; xp: number }[] {
@@ -82,6 +85,12 @@ export function goalValue(goal: Goal, d: AppData, today = new Date()): { value: 
       break;
     case "pages_read":
       value = d.readingSessions.filter((s) => !s.deleted_at && s.session_date >= start && s.session_date <= end).reduce((a, s) => a + s.pages, 0);
+      break;
+    case "words_learned":
+      value = wordsLearnedIn(d.flashcardReviews ?? [], start, end);
+      break;
+    case "lessons_done":
+      value = lessonsDoneIn(d.enProgress ?? [], start, end);
       break;
     default: {
       const m = skillMinutes(d, start, end);

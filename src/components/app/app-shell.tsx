@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Award, BookOpen, CalendarDays, Cloud, Dumbbell, CloudOff, HardDrive, LayoutDashboard, ListTodo, Loader2, MoreHorizontal, Plus, Repeat, Settings,
+  Award, BookOpen, CalendarDays, Cloud, Dumbbell, CloudOff, HardDrive, Languages, LayoutDashboard, ListTodo, Loader2, MoreHorizontal, Plus, Repeat, Settings,
   StickyNote, Timer, TriangleAlert,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,7 @@ const NAV: Array<{ href: string; key: MessageKey; icon: React.ComponentType<{ cl
   { href: "/notes", key: "nav.notes", icon: StickyNote },
   { href: "/reading", key: "nav.reading", icon: BookOpen },
   { href: "/gym", key: "nav.gym", icon: Dumbbell },
+  { href: "/english", key: "nav.english", icon: Languages },
   { href: "/achievements", key: "nav.achievements", icon: Award },
   { href: "/settings", key: "nav.settings", icon: Settings },
 ];
@@ -148,8 +149,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  const mobileMain = NAV.filter((n) => ["/", "/calendar", "/habits"].includes(n.href));
-  const mobileMore = NAV.filter((n) => !["/", "/calendar", "/habits"].includes(n.href));
+  const mobileMain = NAV.filter((n) => ["/", "/calendar", "/habits", "/english"].includes(n.href));
+  const mobileMore = NAV.filter((n) => !["/", "/calendar", "/habits", "/english"].includes(n.href));
 
   return (
     <div className="flex min-h-dvh">
@@ -208,7 +209,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* bottom bar: phones */}
       <nav className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/90 backdrop-blur md:hidden">
-        <div className="grid grid-cols-5 items-center px-2 py-1.5">
+        <div className="grid grid-cols-6 items-center px-1 py-1.5">
           {mobileMain.slice(0, 2).map(({ href, key, icon: I }) => (
             <Link key={href} href={href} className={cn("flex flex-col items-center gap-0.5 py-1 text-[11px]", isActive(path, href) ? "text-primary" : "text-muted-foreground")}>
               <I className="size-5" />

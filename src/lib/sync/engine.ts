@@ -106,6 +106,10 @@ async function remapId(table: TableName, r: Record<string, unknown>, userId: str
       return k(`rest|${r.date}`);
     case "user_achievements":
       return k(`ach|${r.code}`);
+    case "en_progress":
+      return k(`enp|${r.lesson_id}`);
+    case "flashcards":
+      return r.word_id ? k(`fc|${r.word_id}`) : (r.id as string);
     case "personal_records":
       return k(`pr|${r.exercise_id}|${r.type}`);
     case "note_links":
@@ -125,18 +129,22 @@ export async function adoptLocalData(userId: string) {
   }
   // compute new ids first: only Dexie calls may be awaited inside a Dexie transaction
   const catMap = new Map<string, string>();
+  const cardMap = new Map<string, string>();
   const plan: Array<{ t: TableName; oldId: string; row: Record<string, unknown> }> = [];
   for (const t of SYNC_TABLES) {
     const rows = await db.table(t).where("user_id").equals(LOCAL_USER).toArray();
     for (const r of rows) {
       const id = await remapId(t, r, userId);
       if (t === "categories" && id !== r.id) catMap.set(r.id, id);
+      if (t === "flashcards" && id !== r.id) cardMap.set(r.id, id);
       plan.push({ t, oldId: r.id, row: { ...r, id, user_id: userId } });
     }
   }
   for (const p of plan) {
     const cat = p.row.category_id as string | undefined;
     if ((p.t === "tasks" || p.t === "time_logs") && cat && catMap.has(cat)) p.row.category_id = catMap.get(cat);
+    const card = p.row.flashcard_id as string | undefined;
+    if (p.t === "flashcard_reviews" && card && cardMap.has(card)) p.row.flashcard_id = cardMap.get(card);
   }
   await db.transaction("rw", [...SYNC_TABLES.map((t) => db.table(t)), db.outbox], async () => {
     for (const p of plan) {

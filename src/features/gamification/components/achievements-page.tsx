@@ -30,6 +30,9 @@ const EVENT_LABEL: Record<string, { vi: string; en: string }> = {
   book_finished: { vi: "Đọc xong sách", en: "Book finished" },
   workout_done: { vi: "Hoàn thành buổi tập", en: "Workout finished" },
   personal_record: { vi: "Kỷ lục gym mới", en: "New gym record" },
+  lesson_complete: { vi: "Hoàn thành bài học tiếng Anh", en: "English lesson completed" },
+  lesson_perfect: { vi: "Bài học đạt 100%", en: "Perfect lesson" },
+  flashcard_review: { vi: "Ôn flashcard", en: "Flashcard review" },
 };
 
 export function AchievementsPage() {

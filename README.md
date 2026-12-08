@@ -11,7 +11,8 @@ Kế hoạch đầy đủ (PRD, sitemap, database, kiến trúc, lộ trình 7 g
 | 2. Lõi năng suất | Dashboard Bento, Lịch (ngày/tuần/tháng, kéo thả, lặp, nhắc nhở), Công việc, Thói quen (heatmap, streak, ngày nghỉ, freeze), XP/level/quest/badge, Ghi chú nhanh, Cài đặt | Xong |
 | 3. Ghi chú + Đọc sách + AI | Thư mục, tag, checklist bấm được, tìm kiếm không dấu, đính kèm (≤25 MB, Supabase Storage), ghi âm, đọc chính tả, liên kết với công việc/sách; AI tóm tắt / gợi ý tag-thư mục / trích xuất công việc; thư viện sách (Open Library theo tên/ISBN, nhập tay, ảnh bìa), phiên đọc, %, trích dẫn, ghi chú chương, đánh giá, thống kê, câu hỏi ôn tập AI | Xong |
 | 4. Gym | Thư viện 38 bài tập (nhóm cơ, dụng cụ, hướng dẫn vi/en, hình nhóm cơ), bài tập tự tạo, giáo án theo ngày trong tuần, ghi buổi tập (set/rep/kg, tự điền theo lần trước), đồng hồ nghỉ (âm báo + rung), kỷ lục tự động (tạ nặng nhất, 1RM Epley, rep, khối lượng), biểu đồ sức mạnh, phục hồi nhóm cơ, thời gian tập vào thẻ Thời gian | Xong |
-| 5–7 | English, AI tutor/media, Báo cáo, Google Calendar | Chưa làm |
+| 5. Tiếng Anh cốt lõi | Lộ trình gốc B1→C2 (Level → Unit → Chapter → Lesson, hiện 12 bài, đủ 14 dạng bài: trắc nghiệm, điền từ, ghép cặp, sắp xếp câu, dịch Anh↔Việt, nghe chép, phát âm, đọc hiểu, ngữ pháp ngữ cảnh, tìm lỗi, viết, hội thoại, shadowing), giải thích tiếng Việt sau mỗi câu, kiểm tra đầu vào thích ứng 12 câu, từ điển 66 từ / 11 chủ đề (IPA UK/US, phát âm, ví dụ, collocation, đồng/trái nghĩa, họ từ), flashcard FSRS (Quên/Khó/Nhớ/Dễ), từ làm sai tự vào flashcard, XP bài học/ôn thẻ, phút học vào thẻ Thời gian, mục tiêu từ đã thuộc / bài đã xong | Xong |
+| 6–7 | Media + AI tutor, Báo cáo, Google Calendar | Chưa làm |
 
 ## Chạy trên máy
 
@@ -27,7 +28,7 @@ Khi đăng nhập sau đó, toàn bộ dữ liệu trên máy được chuyển 
 ## Kết nối Supabase (đồng bộ đa thiết bị)
 
 1. Tạo project tại https://supabase.com (gói miễn phí đủ dùng).
-2. SQL Editor → chạy lần lượt `supabase/migrations/0001_core.sql` rồi `0002_notes_reading.sql`, `0003_gym.sql` (bảng, RLS `user_id = auth.uid()`, trigger `updated_at`, realtime, bucket Storage riêng tư `attachments` chỉ cho phép thư mục `<user_id>/`).
+2. SQL Editor → chạy lần lượt `supabase/migrations/0001_core.sql` rồi `0002_notes_reading.sql`, `0003_gym.sql`, `0004_english.sql` (bảng, RLS `user_id = auth.uid()`, trigger `updated_at`, realtime, bucket Storage riêng tư `attachments` chỉ cho phép thư mục `<user_id>/`).
 3. Project Settings → API: chép `Project URL` và `anon public key` vào `.env.local`.
 4. Authentication → URL Configuration: thêm `http://localhost:3000/login` và domain thật (vd `https://lifeup.vercel.app/login`) vào Redirect URLs.
 5. (Tuỳ chọn) Authentication → Providers → Google: bật và điền OAuth client của Google Cloud.
@@ -54,7 +55,7 @@ Không có khoá bí mật nào nằm trong mã nguồn. `anon key` là khoá c�
 ## Kiểm thử
 
 ```bash
-npm test                      # Vitest: XP, streak, thói quen, lặp lịch, đồng bộ ghi chú, sách, AI prompt, gym (53 test)
+npm test                      # Vitest: XP, streak, thói quen, lặp lịch, đồng bộ ghi chú, sách, AI prompt, gym, chấm điểm tiếng Anh / kiểm tra đầu vào / FSRS (68 test)
 npx playwright install chromium
 npm run build && npm run test:e2e   # Playwright: desktop, tablet (iPad), điện thoại
 ```
@@ -66,6 +67,7 @@ Vercel: import repo, thêm 2 biến `NEXT_PUBLIC_SUPABASE_*`, deploy. Sau đó m
 ## Giới hạn hiện tại
 
 - Nhắc nhở chạy khi app đang mở (hoặc PWA đang chạy nền). Nhắc khi app đóng hẳn cần Web Push, làm ở giai đoạn 7.
-- Google Calendar, English chưa có trong bản này (giai đoạn 5–7).
+- Google Calendar, video/podcast và AI tutor tiếng Anh chưa có trong bản này (giai đoạn 6–7).
+- Phát âm / shadowing dùng nhận giọng nói của trình duyệt (Chrome, Edge, Safari). Trình duyệt không hỗ trợ thì được bỏ qua câu đó và câu bỏ qua không tính điểm. Nghe/đọc dùng giọng đọc có sẵn của máy (en-GB / en-US).
 - Tìm sách dùng Open Library (miễn phí, không cần khoá) gọi trực tiếp từ trình duyệt; sách tiếng Việt ít dữ liệu thì nhập tay.
 - Đọc chính tả dùng Web Speech API: chạy tốt trên Chrome/Edge/Safari; Firefox chưa hỗ trợ nên nút sẽ ẩn.

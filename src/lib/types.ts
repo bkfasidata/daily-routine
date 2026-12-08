@@ -108,7 +108,9 @@ export type GoalMetric =
   | "minutes_reading"
   | "minutes_english"
   | "books_finished"
-  | "pages_read";
+  | "pages_read"
+  | "words_learned"
+  | "lessons_done";
 export interface Goal extends BaseRow {
   title: string;
   period: GoalPeriod;
@@ -255,6 +257,59 @@ export interface PersonalRecord extends BaseRow {
   workout_id: string | null;
 }
 
+export type CefrLevel = "B1" | "B2" | "C1" | "C2";
+export interface EnProgress extends BaseRow {
+  lesson_id: string;
+  status: "started" | "completed";
+  best_score: number;
+  last_score: number;
+  attempts: number;
+  completed_at: string | null;
+}
+export interface EnAttempt extends BaseRow {
+  lesson_id: string;
+  exercise_id: string;
+  exercise_type: string;
+  correct: boolean;
+  score: number;
+  answer: unknown;
+}
+export interface EnPlacementResult extends BaseRow {
+  level: CefrLevel;
+  correct: number;
+  total: number;
+  details: unknown;
+  taken_at: string;
+}
+export type FlashSource = "vocab" | "lesson" | "manual" | "video" | "podcast" | "reading";
+export interface Flashcard extends BaseRow {
+  word_id: string | null;
+  front: string;
+  back: string;
+  ipa: string | null;
+  example: string | null;
+  source_type: FlashSource;
+  source_ref: string | null;
+  due: string;
+  stability: number;
+  difficulty: number;
+  elapsed_days: number;
+  scheduled_days: number;
+  learning_steps: number;
+  reps: number;
+  lapses: number;
+  state: number; // 0 new, 1 learning, 2 review, 3 relearning
+  last_review: string | null;
+}
+export interface FlashcardReview extends BaseRow {
+  flashcard_id: string;
+  rating: number;
+  state: number;
+  reviewed_at: string;
+  elapsed_days: number;
+  scheduled_days: number;
+}
+
 export interface UserAchievement extends BaseRow {
   code: string;
   achieved_at: string;
@@ -286,6 +341,11 @@ export interface TableMap {
   workouts: Workout;
   workout_sets: WorkoutSet;
   personal_records: PersonalRecord;
+  en_progress: EnProgress;
+  en_attempts: EnAttempt;
+  en_placement_results: EnPlacementResult;
+  flashcards: Flashcard;
+  flashcard_reviews: FlashcardReview;
 }
 export type TableName = keyof TableMap;
 export const SYNC_TABLES: TableName[] = [
@@ -314,6 +374,11 @@ export const SYNC_TABLES: TableName[] = [
   "workouts",
   "workout_sets",
   "personal_records",
+  "en_progress",
+  "en_attempts",
+  "en_placement_results",
+  "flashcards",
+  "flashcard_reviews",
 ];
 
 export interface OutboxEntry {

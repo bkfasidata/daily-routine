@@ -34,8 +34,10 @@ export function useAppData(): AppData | undefined {
   const restDays = useRows("rest_days");
   const books = useRows("books");
   const readingSessions = useRows("reading_sessions");
+  const flashcardReviews = useRows("flashcard_reviews");
+  const enProgress = useRows("en_progress");
   return useMemo(() => {
-    if (!tasks || !occurrences || !habits || !habitLogs || !timeLogs || !xpEvents || !categories || !goals || !restDays || !books || !readingSessions) return undefined;
+    if (!tasks || !occurrences || !habits || !habitLogs || !timeLogs || !xpEvents || !categories || !goals || !restDays || !books || !readingSessions || !flashcardReviews || !enProgress) return undefined;
     return {
       tasks,
       occurrences,
@@ -48,6 +50,8 @@ export function useAppData(): AppData | undefined {
       restDates: new Set(restDays.map((r) => r.date)),
       books,
       readingSessions,
+      flashcardReviews,
+      enProgress,
     };
-  }, [tasks, occurrences, habits, habitLogs, timeLogs, xpEvents, categories, goals, restDays, books, readingSessions]);
+  }, [tasks, occurrences, habits, habitLogs, timeLogs, xpEvents, categories, goals, restDays, books, readingSessions, flashcardReviews, enProgress]);
 }
