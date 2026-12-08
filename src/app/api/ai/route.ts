@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { rateLimited, requestUser } from "@/lib/server/guard";
 import { buildPrompt, parseResult, validateRequest } from "@/features/ai/prompts";
 
 // Keys are read on the server only and never sent to the browser.
@@ -7,29 +7,6 @@ const OPENAI_KEY = process.env.OPENAI_API_KEY;
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
 const OPENAI_MODEL = process.env.OPENAI_MODEL || "gpt-5.4-nano";
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
-
-const WINDOW_MS = 10 * 60_000;
-const MAX_PER_WINDOW = 40;
-const hits = new Map<string, number[]>();
-
-function rateLimited(key: string) {
-  const now = Date.now();
-  const list = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  list.push(now);
-  hits.set(key, list);
-  return list.length > MAX_PER_WINDOW;
-}
-
-async function who(req: Request): Promise<string | null> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anon) return process.env.AI_ALLOW_LOCAL === "true" ? "local" : null;
-  const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token) return null;
-  const sb = createClient(url, anon, { auth: { persistSession: false } });
-  const { data } = await sb.auth.getUser(token);
-  return data.user?.id ?? null;
-}
 
 async function callOpenAI(system: string, user: string): Promise<string> {
   const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -66,9 +43,9 @@ async function callGemini(system: string, user: string): Promise<string> {
 
 export async function POST(req: Request) {
   if (!OPENAI_KEY && !GEMINI_KEY) return NextResponse.json({ error: "not_configured" }, { status: 501 });
-  const user = await who(req);
+  const user = await requestUser(req, process.env.AI_ALLOW_LOCAL === "true");
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  if (rateLimited(user)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  if (rateLimited(`ai|${user}`, 40)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
 
   const parsed = validateRequest(await req.json().catch(() => null));
   if (typeof parsed === "string") return NextResponse.json({ error: parsed }, { status: 400 });

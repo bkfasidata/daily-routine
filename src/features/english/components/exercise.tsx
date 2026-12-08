@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import type { Exercise } from "../content/types";
 import { grade, seededShuffle, wordCount, type Answer, type GradeResult } from "../lib/grade";
 import { SpeakButton, useRecognizer, useSpeechSupported, useTtsSupported } from "./shared";
+import { WritingFeedbackButton } from "./writing-feedback";
 
 const option = (selected: boolean, state?: "right" | "wrong") =>
   cn(
@@ -64,6 +65,7 @@ export function ExerciseView({ ex, onDone }: { ex: Exercise; onDone: (r: { resul
             </p>
           )}
           <p>{ex.explain}</p>
+          {ex.type === "writing" && <WritingFeedbackButton task={ex.task} text={String(answer ?? "")} />}
           {ex.more && (
             <p className="flex items-center gap-2 text-muted-foreground">
               <span>
@@ -253,7 +255,9 @@ function SpeechTask({ text, shadow, setAnswer, locked }: { text: string; shadow:
   const rec = useRecognizer("en-US");
   // the latest transcript is the answer
   const said = rec.transcript;
-  useEffect(() => setAnswer(said || null), [said, setAnswer]);
+  useEffect(() => {
+    setAnswer(said || null);
+  }, [said, setAnswer]);
   return (
     <div className="space-y-3">
       <div className="flex items-start gap-2">

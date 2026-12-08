@@ -38,6 +38,9 @@ export class LifeUpDB extends Dexie {
   en_placement_results!: Table<TableMap["en_placement_results"], string>;
   flashcards!: Table<TableMap["flashcards"], string>;
   flashcard_reviews!: Table<TableMap["flashcard_reviews"], string>;
+  en_podcast_feeds!: Table<TableMap["en_podcast_feeds"], string>;
+  en_media!: Table<TableMap["en_media"], string>;
+  en_tutor_chats!: Table<TableMap["en_tutor_chats"], string>;
   /** Attachment bytes cached on this device (not synced as rows; uploaded to Storage). */
   blobs!: Table<{ id: string; blob: Blob; uploaded: boolean }, string>;
   outbox!: Table<OutboxEntry, number>;
@@ -95,6 +98,11 @@ export class LifeUpDB extends Dexie {
       en_placement_results: "id, user_id",
       flashcards: "id, user_id, due, word_id",
       flashcard_reviews: "id, user_id, flashcard_id",
+    });
+    this.version(6).stores({
+      en_podcast_feeds: "id, user_id",
+      en_media: "id, user_id, kind",
+      en_tutor_chats: "id, user_id",
     });
   }
 }

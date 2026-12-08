@@ -310,6 +310,51 @@ export interface FlashcardReview extends BaseRow {
   scheduled_days: number;
 }
 
+export interface PodcastFeed extends BaseRow {
+  url: string;
+  title: string;
+  image: string | null;
+  description: string | null;
+  last_fetched_at: string | null;
+}
+export type MediaKind = "video" | "episode";
+export interface EnMedia extends BaseRow {
+  kind: MediaKind;
+  external_key: string;
+  url: string;
+  audio_url: string | null;
+  feed_url: string | null;
+  title: string;
+  source: string | null;
+  thumbnail: string | null;
+  published_at: string | null;
+  duration_sec: number | null;
+  position_sec: number;
+  seconds_listened: number;
+  transcript: string | null;
+  notes: string | null;
+  level: CefrLevel | "A2" | null;
+  status: "saved" | "in_progress" | "done";
+  done_at: string | null;
+}
+export interface TutorCorrection {
+  wrong: string;
+  right: string;
+  note: string;
+}
+export interface TutorMessage {
+  role: "user" | "assistant";
+  content: string;
+  at: string;
+  corrections?: TutorCorrection[];
+}
+export interface TutorChat extends BaseRow {
+  title: string;
+  scenario: string;
+  level: CefrLevel | "A2" | null;
+  messages: TutorMessage[];
+}
+
 export interface UserAchievement extends BaseRow {
   code: string;
   achieved_at: string;
@@ -346,6 +391,9 @@ export interface TableMap {
   en_placement_results: EnPlacementResult;
   flashcards: Flashcard;
   flashcard_reviews: FlashcardReview;
+  en_podcast_feeds: PodcastFeed;
+  en_media: EnMedia;
+  en_tutor_chats: TutorChat;
 }
 export type TableName = keyof TableMap;
 export const SYNC_TABLES: TableName[] = [
@@ -379,6 +427,9 @@ export const SYNC_TABLES: TableName[] = [
   "en_placement_results",
   "flashcards",
   "flashcard_reviews",
+  "en_podcast_feeds",
+  "en_media",
+  "en_tutor_chats",
 ];
 
 export interface OutboxEntry {

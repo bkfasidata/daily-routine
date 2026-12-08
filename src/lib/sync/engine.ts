@@ -110,6 +110,10 @@ async function remapId(table: TableName, r: Record<string, unknown>, userId: str
       return k(`enp|${r.lesson_id}`);
     case "flashcards":
       return r.word_id ? k(`fc|${r.word_id}`) : (r.id as string);
+    case "en_podcast_feeds":
+      return k(`pf|${r.url}`);
+    case "en_media":
+      return k(`med|${r.kind}|${r.external_key}`);
     case "personal_records":
       return k(`pr|${r.exercise_id}|${r.type}`);
     case "note_links":

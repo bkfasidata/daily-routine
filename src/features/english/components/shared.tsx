@@ -13,6 +13,8 @@ const TABS: { href: string; key: MessageKey }[] = [
   { href: "/english", key: "en.path" },
   { href: "/english/review", key: "en.review" },
   { href: "/english/vocab", key: "en.vocab" },
+  { href: "/english/media", key: "en.mediaTab" },
+  { href: "/english/tutor", key: "en.tutorTab" },
   { href: "/english/placement", key: "en.placement" },
 ];
 
@@ -105,7 +107,11 @@ export function useSpeechSupported() {
 }
 
 /** Browser speech-to-text (Chrome/Edge/Safari). Returns the transcript of what the user said. */
-export function useRecognizer(lang: Accent = "en-US") {
+export function useRecognizer(lang: Accent = "en-US", onText?: (s: string) => void) {
+  const cb = useRef(onText);
+  useEffect(() => {
+    cb.current = onText;
+  });
   const [listening, setListening] = useState(false);
   const [transcript, setTranscript] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -126,6 +132,7 @@ export function useRecognizer(lang: Accent = "en-US") {
       let s = "";
       for (let i = 0; i < e.results.length; i++) s += e.results[i][0].transcript;
       setTranscript(s.trim());
+      cb.current?.(s.trim());
     };
     r.onerror = (e) => setError(e.error);
     r.onend = () => setListening(false);
