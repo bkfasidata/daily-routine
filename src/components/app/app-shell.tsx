@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Award, CalendarDays, Cloud, CloudOff, HardDrive, LayoutDashboard, ListTodo, Loader2, MoreHorizontal, Plus, Repeat, Settings,
+  Award, BookOpen, CalendarDays, Cloud, CloudOff, HardDrive, LayoutDashboard, ListTodo, Loader2, MoreHorizontal, Plus, Repeat, Settings,
   StickyNote, Timer, TriangleAlert,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,7 @@ const NAV: Array<{ href: string; key: MessageKey; icon: React.ComponentType<{ cl
   { href: "/tasks", key: "nav.tasks", icon: ListTodo },
   { href: "/habits", key: "nav.habits", icon: Repeat },
   { href: "/notes", key: "nav.notes", icon: StickyNote },
+  { href: "/reading", key: "nav.reading", icon: BookOpen },
   { href: "/achievements", key: "nav.achievements", icon: Award },
   { href: "/settings", key: "nav.settings", icon: Settings },
 ];

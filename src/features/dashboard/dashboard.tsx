@@ -14,6 +14,7 @@ import { useDateLocale, useT } from "@/lib/i18n";
 import { lastNDays, toDateKey } from "@/lib/dates";
 import { usePrefs, useSession, useUi } from "@/lib/stores";
 import { cn } from "@/lib/utils";
+import { progressPct } from "@/features/reading/lib/reading-logic";
 import { agenda, doneTodayUndated, overdue, unscheduled } from "@/features/tasks/lib/agenda";
 import { TaskRow } from "@/features/tasks/components/task-row";
 import { HabitCheck } from "@/features/habits/components/habit-check";
@@ -231,6 +232,19 @@ export function Dashboard() {
             </div>
           ))}
         </div>
+        {(() => {
+          const cur = data.books.filter((b) => b.status === "reading").sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0];
+          if (!cur) return null;
+          const pct = Math.round(progressPct(cur) * 100);
+          return (
+            <Link href={`/reading/${cur.id}`} className="mt-3 flex items-center gap-3 rounded-2xl border border-border p-2.5 text-sm hover:bg-muted">
+              <BookOpen className="size-4 shrink-0 text-violet-500" />
+              <span className="min-w-0 flex-1 truncate">{cur.title}</span>
+              <span className="w-16"><ProgressBar value={pct / 100} color="#8b5cf6" /></span>
+              <span className="text-xs tabular-nums text-muted-foreground">{pct}%</span>
+            </Link>
+          );
+        })()}
       </BentoCard>
 
       {/* habits today */}

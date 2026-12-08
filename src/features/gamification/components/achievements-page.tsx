@@ -27,6 +27,7 @@ const EVENT_LABEL: Record<string, { vi: string; en: string }> = {
   quest_daily: { vi: "Nhiệm vụ ngày", en: "Daily quest" },
   quest_weekly: { vi: "Thử thách tuần", en: "Weekly challenge" },
   quest_monthly: { vi: "Thử thách tháng", en: "Monthly challenge" },
+  book_finished: { vi: "Đọc xong sách", en: "Book finished" },
 };
 
 export function AchievementsPage() {

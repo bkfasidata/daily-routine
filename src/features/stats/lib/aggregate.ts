@@ -1,5 +1,5 @@
 import { dateRange, minutesBetween, periodRange, toDateKey } from "@/lib/dates";
-import type { Category, Goal, Habit, HabitLog, Task, TaskOccurrence, TimeLog, XpEvent } from "@/lib/types";
+import type { Book, Category, Goal, Habit, HabitLog, ReadingSession, Task, TaskOccurrence, TimeLog, XpEvent } from "@/lib/types";
 import { isLogDone } from "@/features/habits/lib/habit-logic";
 
 export interface AppData {
@@ -12,6 +12,8 @@ export interface AppData {
   categories: Category[];
   goals: Goal[];
   restDates: Set<string>;
+  books: Book[];
+  readingSessions: ReadingSession[];
 }
 
 export function xpByDay(events: XpEvent[], days: string[]): { date: string; xp: number }[] {
@@ -74,6 +76,12 @@ export function goalValue(goal: Goal, d: AppData, today = new Date()): { value: 
       break;
     case "habit_checkins":
       value = habitCheckinsIn(d, start, end);
+      break;
+    case "books_finished":
+      value = d.books.filter((b) => !b.deleted_at && b.status === "read" && b.finished_at && b.finished_at >= start && b.finished_at <= end).length;
+      break;
+    case "pages_read":
+      value = d.readingSessions.filter((s) => !s.deleted_at && s.session_date >= start && s.session_date <= end).reduce((a, s) => a + s.pages, 0);
       break;
     default: {
       const m = skillMinutes(d, start, end);

@@ -20,6 +20,15 @@ export class LifeUpDB extends Dexie {
   xp_events!: Table<TableMap["xp_events"], string>;
   user_achievements!: Table<TableMap["user_achievements"], string>;
   notes!: Table<TableMap["notes"], string>;
+  note_folders!: Table<TableMap["note_folders"], string>;
+  note_links!: Table<TableMap["note_links"], string>;
+  attachments!: Table<TableMap["attachments"], string>;
+  books!: Table<TableMap["books"], string>;
+  reading_sessions!: Table<TableMap["reading_sessions"], string>;
+  book_quotes!: Table<TableMap["book_quotes"], string>;
+  book_notes!: Table<TableMap["book_notes"], string>;
+  /** Attachment bytes cached on this device (not synced as rows; uploaded to Storage). */
+  blobs!: Table<{ id: string; blob: Blob; uploaded: boolean }, string>;
   outbox!: Table<OutboxEntry, number>;
   meta!: Table<MetaEntry, string>;
 
@@ -41,6 +50,26 @@ export class LifeUpDB extends Dexie {
       meta: "key",
     });
     this.version(2).stores({ notes: "id, user_id, is_pinned" });
+    this.version(3)
+      .stores({
+        notes: "id, user_id, is_pinned, folder_id",
+        note_folders: "id, user_id",
+        note_links: "id, user_id, note_id, target_id",
+        attachments: "id, user_id, note_id",
+        books: "id, user_id, status",
+        reading_sessions: "id, user_id, book_id, session_date",
+        book_quotes: "id, user_id, book_id",
+        book_notes: "id, user_id, book_id",
+        blobs: "id",
+      })
+      .upgrade((tx) =>
+        tx
+          .table("notes")
+          .toCollection()
+          .modify((n: { tags?: string[] }) => {
+            if (!n.tags) n.tags = [];
+          }),
+      );
   }
 }
 

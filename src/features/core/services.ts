@@ -94,7 +94,7 @@ export async function deleteGoal(id: string) {
 
 export async function saveNote(id: string | null, data: { title: string; content_md: string; is_pinned?: boolean; is_quick?: boolean }) {
   if (id) return update("notes", id, data);
-  return insert("notes", { title: data.title.trim(), content_md: data.content_md, folder_id: null, is_pinned: data.is_pinned ?? false, is_quick: data.is_quick ?? false });
+  return insert("notes", { title: data.title.trim(), content_md: data.content_md, folder_id: null, is_pinned: data.is_pinned ?? false, is_quick: data.is_quick ?? false, tags: [] });
 }
 export async function deleteNote(id: string) {
   return remove("notes", id);
@@ -124,7 +124,7 @@ export async function exportAll() {
   const db = getDB();
   const uid = getCurrentUser();
   const out: Record<string, unknown[]> = {};
-  for (const t of ["profiles", "categories", "tasks", "task_occurrences", "time_logs", "habits", "habit_logs", "rest_days", "goals", "xp_events", "user_achievements", "notes"] as const) {
+  for (const t of ["profiles", "categories", "tasks", "task_occurrences", "time_logs", "habits", "habit_logs", "rest_days", "goals", "xp_events", "user_achievements", "notes", "note_folders", "note_links", "attachments", "books", "reading_sessions", "book_quotes", "book_notes"] as const) {
     out[t] = (await db.table(t).where("user_id").equals(uid).toArray()).filter((r: { deleted_at: string | null }) => !r.deleted_at);
   }
   return { exported_at: new Date().toISOString(), app: "LifeUp", version: 1, data: out };

@@ -106,6 +106,8 @@ async function remapId(table: TableName, r: Record<string, unknown>, userId: str
       return k(`rest|${r.date}`);
     case "user_achievements":
       return k(`ach|${r.code}`);
+    case "note_links":
+      return k(`link|${r.note_id}|${r.target_type}|${r.target_id}`);
     default:
       return r.id as string;
   }
@@ -208,6 +210,8 @@ export class SyncEngine {
     this.set("syncing");
     try {
       await pushOutbox(this.sb);
+      const { uploadPendingBlobs } = await import("@/features/notes/lib/notes-service");
+      if ((await uploadPendingBlobs()) > 0) await pushOutbox(this.sb);
       await pullChanges(this.sb, this.userId);
       this.lastSyncedAt = new Date().toISOString();
       this.set("idle");

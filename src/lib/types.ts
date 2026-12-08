@@ -106,7 +106,9 @@ export type GoalMetric =
   | "habit_checkins"
   | "minutes_gym"
   | "minutes_reading"
-  | "minutes_english";
+  | "minutes_english"
+  | "books_finished"
+  | "pages_read";
 export interface Goal extends BaseRow {
   title: string;
   period: GoalPeriod;
@@ -128,6 +130,67 @@ export interface Note extends BaseRow {
   folder_id: string | null;
   is_pinned: boolean;
   is_quick: boolean;
+  tags: string[];
+}
+
+export interface NoteFolder extends BaseRow {
+  name: string;
+  color: string | null;
+  sort_order: number;
+}
+
+export type LinkTarget = "task" | "book" | "lesson";
+export interface NoteLink extends BaseRow {
+  note_id: string;
+  target_type: LinkTarget;
+  target_id: string;
+}
+
+export interface Attachment extends BaseRow {
+  note_id: string | null;
+  name: string;
+  mime: string;
+  size: number;
+  kind: "image" | "audio" | "file";
+  storage_path: string | null;
+}
+
+export type BookStatus = "want" | "reading" | "read";
+export interface Book extends BaseRow {
+  title: string;
+  authors: string | null;
+  isbn: string | null;
+  ol_key: string | null;
+  cover_url: string | null;
+  total_pages: number | null;
+  current_page: number;
+  status: BookStatus;
+  rating: number | null;
+  review: string | null;
+  started_at: string | null;
+  finished_at: string | null;
+}
+
+export interface ReadingSession extends BaseRow {
+  book_id: string;
+  session_date: string;
+  start_page: number;
+  end_page: number;
+  pages: number;
+  minutes: number;
+}
+
+export interface BookQuote extends BaseRow {
+  book_id: string;
+  text: string;
+  page: number | null;
+  note: string | null;
+}
+
+export interface BookNote extends BaseRow {
+  book_id: string;
+  chapter: string;
+  content_md: string;
 }
 
 export interface UserAchievement extends BaseRow {
@@ -148,6 +211,13 @@ export interface TableMap {
   xp_events: XpEvent;
   user_achievements: UserAchievement;
   notes: Note;
+  note_folders: NoteFolder;
+  note_links: NoteLink;
+  attachments: Attachment;
+  books: Book;
+  reading_sessions: ReadingSession;
+  book_quotes: BookQuote;
+  book_notes: BookNote;
 }
 export type TableName = keyof TableMap;
 export const SYNC_TABLES: TableName[] = [
@@ -162,7 +232,14 @@ export const SYNC_TABLES: TableName[] = [
   "goals",
   "xp_events",
   "user_achievements",
+  "note_folders",
   "notes",
+  "books",
+  "note_links",
+  "attachments",
+  "reading_sessions",
+  "book_quotes",
+  "book_notes",
 ];
 
 export interface OutboxEntry {
