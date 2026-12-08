@@ -28,6 +28,8 @@ const EVENT_LABEL: Record<string, { vi: string; en: string }> = {
   quest_weekly: { vi: "Thử thách tuần", en: "Weekly challenge" },
   quest_monthly: { vi: "Thử thách tháng", en: "Monthly challenge" },
   book_finished: { vi: "Đọc xong sách", en: "Book finished" },
+  workout_done: { vi: "Hoàn thành buổi tập", en: "Workout finished" },
+  personal_record: { vi: "Kỷ lục gym mới", en: "New gym record" },
 };
 
 export function AchievementsPage() {

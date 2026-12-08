@@ -27,6 +27,12 @@ export class LifeUpDB extends Dexie {
   reading_sessions!: Table<TableMap["reading_sessions"], string>;
   book_quotes!: Table<TableMap["book_quotes"], string>;
   book_notes!: Table<TableMap["book_notes"], string>;
+  exercises!: Table<TableMap["exercises"], string>;
+  workout_templates!: Table<TableMap["workout_templates"], string>;
+  template_exercises!: Table<TableMap["template_exercises"], string>;
+  workouts!: Table<TableMap["workouts"], string>;
+  workout_sets!: Table<TableMap["workout_sets"], string>;
+  personal_records!: Table<TableMap["personal_records"], string>;
   /** Attachment bytes cached on this device (not synced as rows; uploaded to Storage). */
   blobs!: Table<{ id: string; blob: Blob; uploaded: boolean }, string>;
   outbox!: Table<OutboxEntry, number>;
@@ -70,6 +76,14 @@ export class LifeUpDB extends Dexie {
             if (!n.tags) n.tags = [];
           }),
       );
+    this.version(4).stores({
+      exercises: "id, user_id",
+      workout_templates: "id, user_id",
+      template_exercises: "id, user_id, template_id",
+      workouts: "id, user_id, workout_date",
+      workout_sets: "id, user_id, workout_id, exercise_id",
+      personal_records: "id, user_id, exercise_id",
+    });
   }
 }
 

@@ -106,6 +106,8 @@ async function remapId(table: TableName, r: Record<string, unknown>, userId: str
       return k(`rest|${r.date}`);
     case "user_achievements":
       return k(`ach|${r.code}`);
+    case "personal_records":
+      return k(`pr|${r.exercise_id}|${r.type}`);
     case "note_links":
       return k(`link|${r.note_id}|${r.target_type}|${r.target_id}`);
     default:

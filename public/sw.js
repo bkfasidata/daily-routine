@@ -1,6 +1,6 @@
 // LifeUp service worker: app shell offline + reminder notifications.
-const CACHE = "lifeup-v2";
-const SHELL = ["/", "/calendar", "/tasks", "/habits", "/notes", "/reading", "/achievements", "/settings", "/login", "/icon.svg", "/manifest.webmanifest"];
+const CACHE = "lifeup-v3";
+const SHELL = ["/", "/calendar", "/tasks", "/habits", "/notes", "/reading", "/gym", "/gym/plans", "/gym/exercises", "/achievements", "/settings", "/login", "/icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));

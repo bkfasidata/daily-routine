@@ -193,6 +193,68 @@ export interface BookNote extends BaseRow {
   content_md: string;
 }
 
+export type MuscleGroup = "chest" | "back" | "shoulders" | "biceps" | "triceps" | "forearms" | "abs" | "quads" | "hamstrings" | "glutes" | "calves" | "cardio";
+export type Equipment = "barbell" | "dumbbell" | "machine" | "cable" | "bodyweight" | "kettlebell" | "band" | "other";
+export interface Exercise extends BaseRow {
+  name: string;
+  muscle_group: MuscleGroup;
+  secondary_muscles: MuscleGroup[];
+  equipment: Equipment;
+  image_url: string | null;
+  instructions: string | null;
+  is_custom: boolean;
+}
+
+export interface WorkoutTemplate extends BaseRow {
+  name: string;
+  weekdays: number[]; // 0 = Sunday
+  color: string;
+  notes: string | null;
+  sort_order: number;
+}
+
+export interface TemplateExercise extends BaseRow {
+  template_id: string;
+  exercise_id: string;
+  sort_order: number;
+  target_sets: number;
+  target_reps: number;
+  target_weight: number | null;
+  rest_sec: number;
+}
+
+export interface Workout extends BaseRow {
+  template_id: string | null;
+  title: string;
+  workout_date: string;
+  started_at: string;
+  ended_at: string | null;
+  notes: string | null;
+}
+
+export interface WorkoutSet extends BaseRow {
+  workout_id: string;
+  exercise_id: string;
+  exercise_order: number;
+  set_no: number;
+  reps: number;
+  weight_kg: number;
+  rest_sec: number;
+  rpe: number | null;
+  done: boolean;
+  completed_at: string | null;
+}
+
+export type PrType = "max_weight" | "est_1rm" | "max_reps" | "max_volume";
+export interface PersonalRecord extends BaseRow {
+  exercise_id: string;
+  type: PrType;
+  value: number;
+  achieved_at: string;
+  set_id: string | null;
+  workout_id: string | null;
+}
+
 export interface UserAchievement extends BaseRow {
   code: string;
   achieved_at: string;
@@ -218,6 +280,12 @@ export interface TableMap {
   reading_sessions: ReadingSession;
   book_quotes: BookQuote;
   book_notes: BookNote;
+  exercises: Exercise;
+  workout_templates: WorkoutTemplate;
+  template_exercises: TemplateExercise;
+  workouts: Workout;
+  workout_sets: WorkoutSet;
+  personal_records: PersonalRecord;
 }
 export type TableName = keyof TableMap;
 export const SYNC_TABLES: TableName[] = [
@@ -240,6 +308,12 @@ export const SYNC_TABLES: TableName[] = [
   "reading_sessions",
   "book_quotes",
   "book_notes",
+  "exercises",
+  "workout_templates",
+  "template_exercises",
+  "workouts",
+  "workout_sets",
+  "personal_records",
 ];
 
 export interface OutboxEntry {

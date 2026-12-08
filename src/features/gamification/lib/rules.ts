@@ -6,7 +6,9 @@ export type XpEventType =
   | "quest_daily"
   | "quest_weekly"
   | "quest_monthly"
-  | "book_finished";
+  | "book_finished"
+  | "workout_done"
+  | "personal_record";
 
 export interface XpRule {
   xp: number;
@@ -23,6 +25,8 @@ export const DEFAULT_XP_RULES: Record<XpEventType, XpRule> = {
   quest_weekly: { xp: 150, dailyCap: null },
   quest_monthly: { xp: 500, dailyCap: null },
   book_finished: { xp: 100, dailyCap: null },
+  workout_done: { xp: 40, dailyCap: 80 },
+  personal_record: { xp: 15, dailyCap: 60 },
 };
 
 export function resolveRules(overrides: Record<string, number> | null | undefined): Record<XpEventType, XpRule> {

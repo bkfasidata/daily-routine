@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Award, BookOpen, CalendarDays, Cloud, CloudOff, HardDrive, LayoutDashboard, ListTodo, Loader2, MoreHorizontal, Plus, Repeat, Settings,
+  Award, BookOpen, CalendarDays, Cloud, Dumbbell, CloudOff, HardDrive, LayoutDashboard, ListTodo, Loader2, MoreHorizontal, Plus, Repeat, Settings,
   StickyNote, Timer, TriangleAlert,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import { HabitForm } from "@/features/habits/components/habit-form";
 import { NoteForm } from "@/features/notes/components/note-form";
 import { TimeLogForm } from "./forms";
 import { useReminders } from "./reminders";
+import { RestTimerBar } from "@/features/gym/components/rest-timer";
 
 const NAV: Array<{ href: string; key: MessageKey; icon: React.ComponentType<{ className?: string }> }> = [
   { href: "/", key: "nav.dashboard", icon: LayoutDashboard },
@@ -25,6 +26,7 @@ const NAV: Array<{ href: string; key: MessageKey; icon: React.ComponentType<{ cl
   { href: "/habits", key: "nav.habits", icon: Repeat },
   { href: "/notes", key: "nav.notes", icon: StickyNote },
   { href: "/reading", key: "nav.reading", icon: BookOpen },
+  { href: "/gym", key: "nav.gym", icon: Dumbbell },
   { href: "/achievements", key: "nav.achievements", icon: Award },
   { href: "/settings", key: "nav.settings", icon: Settings },
 ];
@@ -239,6 +241,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </Dialog>
       <QuickAddHost />
+      <RestTimerBar />
     </div>
   );
 }

@@ -25,6 +25,8 @@ const RULE_LABEL: Record<XpEventType, MessageKey> = {
   quest_weekly: "ach.weekly",
   quest_monthly: "ach.monthly",
   book_finished: "reading.finished",
+  workout_done: "gym.workoutDone",
+  personal_record: "gym.newPr",
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
