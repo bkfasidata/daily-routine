@@ -1,0 +1,175 @@
+// Row shapes mirror the Postgres tables in supabase/migrations (snake_case on purpose:
+// the sync engine sends rows as-is).
+
+export interface BaseRow {
+  id: string;
+  user_id: string;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
+}
+
+export type Locale = "vi" | "en";
+export type ThemePref = "light" | "dark" | "system";
+
+export interface Profile extends BaseRow {
+  display_name: string | null;
+  avatar_url: string | null;
+  locale: Locale;
+  theme: ThemePref;
+  timezone: string;
+  week_start: number;
+  daily_goal_minutes: number;
+  cefr_level: string | null;
+  xp_overrides: Record<string, number>;
+}
+
+export type CategoryKind = "personal" | "work" | "study" | "health" | "custom";
+export interface Category extends BaseRow {
+  name: string;
+  color: string;
+  icon: string | null;
+  kind: CategoryKind;
+  sort_order: number;
+}
+
+export type Priority = 1 | 2 | 3 | 4;
+export interface Task extends BaseRow {
+  title: string;
+  description: string | null;
+  category_id: string | null;
+  priority: Priority;
+  status: "todo" | "done";
+  due_date: string | null; // yyyy-MM-dd
+  start_at: string | null; // ISO
+  end_at: string | null;
+  all_day: boolean;
+  rrule: string | null; // e.g. FREQ=WEEKLY;BYDAY=MO,WE
+  reminder_minutes: number | null;
+  completed_at: string | null;
+  google_event_id: string | null;
+}
+
+export interface TaskOccurrence extends BaseRow {
+  task_id: string;
+  occurrence_date: string;
+  status: "todo" | "done";
+  completed_at: string | null;
+}
+
+export type Activity = "gym" | "reading" | "english" | "work" | "study" | "other";
+export interface TimeLog extends BaseRow {
+  activity: Activity;
+  category_id: string | null;
+  log_date: string;
+  minutes: number;
+  note: string | null;
+  source_type: string | null;
+  source_id: string | null;
+}
+
+export type FrequencyType = "daily" | "weekdays" | "times_per_week";
+export interface Habit extends BaseRow {
+  name: string;
+  icon: string;
+  color: string;
+  goal_type: "check" | "quantity";
+  target_value: number;
+  unit: string | null;
+  track: "gym" | "reading" | "english" | null;
+  frequency_type: FrequencyType;
+  frequency_days: number[]; // 0=Sun..6=Sat
+  times_per_week: number | null;
+  reminder_time: string | null; // HH:mm
+  start_date: string;
+  archived: boolean;
+  sort_order: number;
+}
+
+export type HabitLogStatus = "done" | "partial" | "skipped" | "rest";
+export interface HabitLog extends BaseRow {
+  habit_id: string;
+  log_date: string;
+  value: number;
+  status: HabitLogStatus;
+}
+
+export interface RestDay extends BaseRow {
+  date: string;
+  reason: string | null;
+}
+
+export type GoalPeriod = "week" | "month" | "year";
+export type GoalMetric =
+  | "xp"
+  | "tasks_done"
+  | "habit_checkins"
+  | "minutes_gym"
+  | "minutes_reading"
+  | "minutes_english";
+export interface Goal extends BaseRow {
+  title: string;
+  period: GoalPeriod;
+  metric: GoalMetric;
+  target: number;
+}
+
+export interface XpEvent extends BaseRow {
+  event_type: string;
+  source_id: string;
+  event_date: string;
+  xp: number;
+  meta: Record<string, unknown> | null;
+}
+
+export interface Note extends BaseRow {
+  title: string;
+  content_md: string;
+  folder_id: string | null;
+  is_pinned: boolean;
+  is_quick: boolean;
+}
+
+export interface UserAchievement extends BaseRow {
+  code: string;
+  achieved_at: string;
+}
+
+export interface TableMap {
+  profiles: Profile;
+  categories: Category;
+  tasks: Task;
+  task_occurrences: TaskOccurrence;
+  time_logs: TimeLog;
+  habits: Habit;
+  habit_logs: HabitLog;
+  rest_days: RestDay;
+  goals: Goal;
+  xp_events: XpEvent;
+  user_achievements: UserAchievement;
+  notes: Note;
+}
+export type TableName = keyof TableMap;
+export const SYNC_TABLES: TableName[] = [
+  "profiles",
+  "categories",
+  "tasks",
+  "task_occurrences",
+  "time_logs",
+  "habits",
+  "habit_logs",
+  "rest_days",
+  "goals",
+  "xp_events",
+  "user_achievements",
+  "notes",
+];
+
+export interface OutboxEntry {
+  seq?: number;
+  table: TableName;
+  row_id: string;
+  queued_at: string;
+}
+
+export type NewRow<T extends BaseRow> = Omit<T, keyof BaseRow> & Partial<Pick<BaseRow, "id">>;

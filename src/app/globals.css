@@ -1,26 +1,113 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f6f8;
+  --foreground: #16161d;
+  --card: #ffffff;
+  --card-foreground: #16161d;
+  --muted: #eeeef2;
+  --muted-foreground: #6b6b7b;
+  --border: #e4e4ea;
+  --primary: #5b5bf0;
+  --primary-foreground: #ffffff;
+  --ring: #5b5bf0;
+  --c-personal: #8b5cf6;
+  --c-work: #3b82f6;
+  --c-study: #f59e0b;
+  --c-health: #10b981;
+}
+
+.dark {
+  --background: #0b0b10;
+  --foreground: #ececf1;
+  --card: #15151c;
+  --card-foreground: #ececf1;
+  --muted: #22222c;
+  --muted-foreground: #9a9aab;
+  --border: #26262f;
+  --primary: #7c7cff;
+  --primary-foreground: #0b0b10;
+  --ring: #7c7cff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-tap-highlight-color: transparent;
 }
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
+* {
+  border-color: var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* FullCalendar theming */
+.fc {
+  --fc-border-color: var(--border);
+  --fc-page-bg-color: var(--card);
+  --fc-neutral-bg-color: var(--muted);
+  --fc-today-bg-color: color-mix(in srgb, var(--primary) 8%, transparent);
+  --fc-now-indicator-color: #ef4444;
+  --fc-event-border-color: transparent;
+  --fc-button-bg-color: var(--muted);
+  --fc-button-border-color: transparent;
+  --fc-button-text-color: var(--foreground);
+  --fc-button-hover-bg-color: var(--border);
+  --fc-button-hover-border-color: transparent;
+  --fc-button-active-bg-color: var(--primary);
+  --fc-button-active-border-color: transparent;
+  --fc-list-event-hover-bg-color: var(--muted);
+  font-size: 0.85rem;
+}
+.fc .fc-button { border-radius: 0.75rem; text-transform: none; font-weight: 500; padding: 0.4rem 0.8rem; }
+.fc .fc-button-primary:not(:disabled).fc-button-active { color: var(--primary-foreground); }
+.fc .fc-toolbar-title { font-size: 1.05rem; font-weight: 600; }
+.fc .fc-event { border-radius: 0.5rem; padding: 1px 4px; cursor: pointer; }
+.fc .fc-event.is-done { opacity: 0.5; text-decoration: line-through; }
+.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: var(--muted-foreground); }
+.fc-theme-standard .fc-scrollgrid { border-radius: 1rem; overflow: hidden; }
+@media (max-width: 640px) {
+  .fc .fc-toolbar { flex-direction: column; gap: 0.5rem; }
+}
+
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Markdown in notes */
+.prose-lifeup h1 { font-size: 1.25rem; font-weight: 700; margin: 0.5rem 0; }
+.prose-lifeup h2 { font-size: 1.1rem; font-weight: 600; margin: 0.5rem 0; }
+.prose-lifeup h3 { font-weight: 600; margin: 0.4rem 0; }
+.prose-lifeup p { margin: 0.35rem 0; }
+.prose-lifeup ul { list-style: disc; padding-left: 1.25rem; }
+.prose-lifeup ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-lifeup ul.contains-task-list { list-style: none; padding-left: 0.25rem; }
+.prose-lifeup input[type="checkbox"] { margin-right: 0.4rem; accent-color: var(--primary); }
+.prose-lifeup code { background: var(--muted); border-radius: 0.35rem; padding: 0 0.3rem; font-size: 0.85em; }
+.prose-lifeup pre { background: var(--muted); border-radius: 0.75rem; padding: 0.75rem; overflow-x: auto; }
+.prose-lifeup a { color: var(--primary); text-decoration: underline; }
+.prose-lifeup blockquote { border-left: 3px solid var(--border); padding-left: 0.75rem; color: var(--muted-foreground); }
+.prose-lifeup table { border-collapse: collapse; } .prose-lifeup td, .prose-lifeup th { border: 1px solid var(--border); padding: 0.25rem 0.5rem; }
