@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Branch, ZenStones } from "@/components/ui/botanical";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
@@ -50,9 +51,10 @@ export default function LoginPage() {
 
   return (
     <div className="relative grid min-h-dvh place-items-center overflow-hidden px-4 py-10">
-      <div className="pointer-events-none absolute -left-32 -top-32 size-96 rounded-full bg-primary/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -right-32 size-96 rounded-full bg-emerald-400/15 blur-3xl" />
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="relative w-full max-w-md rounded-3xl border border-border bg-card p-6 shadow-xl sm:p-8">
+      <div className="pointer-events-none absolute -left-32 -top-32 size-96 rounded-full bg-sage-soft blur-3xl" />
+      <Branch className="pointer-events-none absolute -left-4 bottom-6 h-48 -scale-x-100 opacity-80 sm:left-10 sm:h-64" />
+      <ZenStones className="pointer-events-none absolute -right-6 top-8 h-32 opacity-80 sm:right-12 sm:h-44" />
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="relative w-full max-w-md rounded-3xl border border-border/70 bg-card p-6 shadow-soft sm:p-8">
         <div className="mb-6 flex items-center justify-between">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.svg" alt="LifeUp" className="size-11" />

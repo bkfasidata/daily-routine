@@ -27,6 +27,12 @@
   --peach-bg: #fdf4ee;
   --peach-fg: #e08a36;
   --stone-bg: #f7f5f4;
+  --leaf-1: #6baa75;
+  --leaf-2: #7dba84;
+  --leaf-3: #8cc492;
+  --leaf-stem: #5e9c68;
+  --stone-1: #f4f4f3;
+  --stone-2: #bdbdbb;
   --c-personal: #8b6cc9;
   --c-work: #5b93d9;
   --c-study: #f0973f;
@@ -55,6 +61,12 @@
   --peach-bg: #2c2119;
   --peach-fg: #f3ac6a;
   --stone-bg: #1e211f;
+  --leaf-1: #5b9465;
+  --leaf-2: #6ba574;
+  --leaf-3: #7ab282;
+  --leaf-stem: #4f8659;
+  --stone-1: #5a5f5c;
+  --stone-2: #2f3431;
 }
 
 @theme inline {

@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { BookOpen, CalendarClock, Dumbbell, Flame, Gift, Languages, Leaf, ListTodo, Plus, Repeat, Snowflake, StickyNote, Target, Timer, Trash2, Trophy, Zap } from "lucide-react";
 import { BentoCard } from "@/components/ui/card";
+import { Branch, ZenStones } from "@/components/ui/botanical";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { ProgressBar, ProgressRing } from "@/components/ui/progress-ring";
@@ -46,6 +47,28 @@ function DashboardSkeleton() {
   );
 }
 
+// LifeUp's own short reflections, one per day
+const QUOTES = {
+  vi: [
+    "Mỗi ngày tiến một bước nhỏ, rồi một ngày bạn sẽ thấy mình đã đi rất xa.",
+    "Không cần hoàn hảo, chỉ cần đều đặn.",
+    "Hít một hơi thật sâu. Việc quan trọng nhất là việc ngay trước mắt.",
+    "Thói quen tốt được xây bằng những lần bạn làm dù chưa muốn.",
+    "Nghỉ ngơi cũng là một phần của tiến bộ.",
+    "Hôm nay chỉ cần tốt hơn hôm qua một chút.",
+    "Tâm tĩnh thì việc rõ.",
+  ],
+  en: [
+    "Small steps every day add up to a long way.",
+    "You don't need to be perfect, only consistent.",
+    "Take a deep breath. The most important task is the one in front of you.",
+    "Good habits are built on the days you show up anyway.",
+    "Rest is part of progress too.",
+    "Today, just be a little better than yesterday.",
+    "A calm mind sees the next step clearly.",
+  ],
+};
+
 export function Dashboard() {
   const t = useT();
   const loc = useDateLocale();
@@ -56,6 +79,7 @@ export function Dashboard() {
   const openQuick = useUi((s) => s.openQuickAdd);
   const now = useNow();
   const today = toDateKey(now);
+  const dayIndex = Math.floor(Date.parse(`${today}T00:00:00Z`) / 86_400_000);
   const [range, setRange] = useState<7 | 30>(7);
   const [goalOpen, setGoalOpen] = useState(false);
 
@@ -96,18 +120,19 @@ export function Dashboard() {
     <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-6 lg:grid-cols-12">
       {/* greeting */}
       <BentoCard className="relative col-span-2 overflow-hidden border-transparent! bg-stone-soft shadow-none! md:col-span-6 lg:col-span-6" delay={0}>
-        <p className="text-sm capitalize text-muted-foreground">{format(now, "EEEE, d MMMM yyyy", { locale: loc })}</p>
-        <div className="flex items-end justify-between gap-3">
+        <ZenStones className="pointer-events-none absolute -right-1 top-2 h-20 opacity-90 sm:right-4 sm:top-3 sm:h-26" />
+        <p className="relative text-sm capitalize text-muted-foreground">{format(now, "EEEE, d MMMM yyyy", { locale: loc })}</p>
+        <div className="relative flex items-end justify-between gap-3 pr-24 sm:pr-40">
           <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
             {greet}
             {name ? `, ${name}` : ""}
           </h1>
-          <p className="font-semibold tabular-nums text-muted-foreground sm:text-lg">{format(now, "HH:mm")}</p>
         </div>
-        <p className="mt-1 flex items-center gap-1.5 text-muted-foreground">
+        <p className="relative mt-1 flex items-center gap-1.5 text-muted-foreground">
           {t("dash.tagline")} <Leaf className="size-4 text-sage" />
+          <span className="ml-1 font-semibold tabular-nums">· {format(now, "HH:mm")}</span>
         </p>
-        <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3">
+        <div className="relative mt-5 grid grid-cols-4 gap-2 sm:gap-3">
           {(
             [
               { k: "task", icon: ListTodo, bg: "bg-lavender", fg: "text-lavender-fg" },
@@ -359,6 +384,17 @@ export function Dashboard() {
             );
           })}
         </ul>
+      </BentoCard>
+
+      {/* quote of the day */}
+      <BentoCard className="relative col-span-2 overflow-hidden border-transparent! bg-sage-soft shadow-none! md:col-span-6 lg:col-span-12" delay={0.44}>
+        <Branch className="pointer-events-none absolute -bottom-2 right-3 h-28 sm:right-8 sm:h-32" />
+        <figure className="relative flex gap-3 pr-20 sm:pr-32">
+          <span className="font-serif text-5xl leading-none text-sage" aria-hidden="true">“</span>
+          <blockquote className="pt-2 text-base leading-relaxed sm:text-lg" data-testid="daily-quote">
+            {QUOTES[locale][dayIndex % QUOTES[locale].length]}
+          </blockquote>
+        </figure>
       </BentoCard>
 
       <Dialog open={goalOpen} onOpenChange={setGoalOpen} title={t("goal.new")}>

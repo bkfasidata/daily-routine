@@ -8,6 +8,7 @@ import {
   StickyNote, Timer, TriangleAlert,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Branch } from "@/components/ui/botanical";
 import { Dialog } from "@/components/ui/dialog";
 import { useT, type MessageKey } from "@/lib/i18n";
 import { useSession, useUi } from "@/lib/stores";
@@ -178,6 +179,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           ))}
         </nav>
+        <Branch className="pointer-events-none mx-auto mb-4 hidden h-24 opacity-70 xl:block" />
         <div className="flex justify-center xl:justify-start xl:px-3">
           <SyncBadge />
         </div>
