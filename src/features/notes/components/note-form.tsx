@@ -82,7 +82,7 @@ function LinksPanel({ noteId, ensureNote }: { noteId: string | null; ensureNote:
             <span key={l.id} className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs">
               {l.target_type === "book" ? <BookOpen className="size-3.5" /> : <ListTodo className="size-3.5" />}
               {l.target_type === "book" ? (
-                <Link href={`/reading/${l.target_id}`} className="hover:underline">
+                <Link href={`/reading/book?id=${l.target_id}`} className="hover:underline">
                   {label(l.target_type, l.target_id) ?? "—"}
                 </Link>
               ) : (

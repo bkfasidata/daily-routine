@@ -69,7 +69,7 @@ export function EnglishHome() {
 
         <BentoCard className="col-span-2 md:col-span-3 lg:col-span-4" delay={0.04} title={t("en.continue")} icon={<Play className="text-emerald-500" />}>
           {view.next ? (
-            <Link href={`/english/lesson/${view.next.id}`} className="group block rounded-2xl bg-emerald-500/10 p-4 transition hover:bg-emerald-500/15">
+            <Link href={`/english/lesson?id=${view.next.id}`} className="group block rounded-2xl bg-emerald-500/10 p-4 transition hover:bg-emerald-500/15">
               <p className="text-xs font-semibold text-emerald-600">{view.next.id.slice(0, 2).toUpperCase()}</p>
               <p className="font-semibold">{view.next.title}</p>
               <p className="text-sm text-muted-foreground">{view.next.titleVi}</p>
@@ -138,7 +138,7 @@ export function EnglishHome() {
                               const ok = p?.status === "completed";
                               return (
                                 <li key={l.id}>
-                                  <Link href={`/english/lesson/${l.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-muted" data-testid={`lesson-${l.id}`}>
+                                  <Link href={`/english/lesson?id=${l.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-muted" data-testid={`lesson-${l.id}`}>
                                     <span className={cn("grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold", ok ? "bg-emerald-500 text-white" : "bg-muted text-muted-foreground")}>
                                       {ok ? "✓" : l.id.split("-").slice(1).join(".")}
                                     </span>

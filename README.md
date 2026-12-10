@@ -71,3 +71,11 @@ Vercel: import repo, thêm 2 biến `NEXT_PUBLIC_SUPABASE_*`, deploy. Sau đó m
 - Phát âm / shadowing dùng nhận giọng nói của trình duyệt (Chrome, Edge, Safari). Trình duyệt không hỗ trợ thì được bỏ qua câu đó và câu bỏ qua không tính điểm. Nghe/đọc dùng giọng đọc có sẵn của máy (en-GB / en-US).
 - Tìm sách dùng Open Library (miễn phí, không cần khoá) gọi trực tiếp từ trình duyệt; sách tiếng Việt ít dữ liệu thì nhập tay.
 - Đọc chính tả dùng Web Speech API: chạy tốt trên Chrome/Edge/Safari; Firefox chưa hỗ trợ nên nút sẽ ẩn.
+
+## Deploy lên GitHub Pages
+
+Workflow `.github/workflows/pages.yml` tự build bản tĩnh (`STATIC_EXPORT=true`) và đưa lên GitHub Pages mỗi khi push vào `main`.
+Bật một lần: Settings → Pages → Source: **GitHub Actions**. Link: `https://<owner>.github.io/<repo>/`.
+
+Bản Pages là web tĩnh: dữ liệu lưu trên thiết bị (IndexedDB), không có `/api/ai` (tính năng AI cần server, ví dụ Vercel).
+Trang chi tiết dùng query string (`/gym/workout?id=…`, `/english/lesson?id=…`) để build tĩnh được.

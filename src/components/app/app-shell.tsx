@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -154,7 +155,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="sticky top-0 hidden h-dvh w-20 shrink-0 flex-col border-r border-border bg-card px-3 py-5 md:flex xl:w-60">
         <Link href="/" className="mb-6 flex items-center gap-2 px-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon.svg" alt="" className="size-9" />
+          <img src={asset("/icon.svg")} alt="" className="size-9" />
           <span className="hidden text-lg font-bold tracking-tight xl:inline">LifeUp</span>
         </Link>
         <nav className="flex flex-1 flex-col gap-1">
@@ -184,7 +185,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-30 flex items-center justify-between gap-3 bg-background/85 px-4 py-3 backdrop-blur md:px-8">
           <Link href="/" className="flex items-center gap-2 md:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.svg" alt="" className="size-8" />
+            <img src={asset("/icon.svg")} alt="" className="size-8" />
             <span className="font-bold">LifeUp</span>
           </Link>
           <span className="hidden text-sm font-semibold md:block">{t(NAV.find((n) => isActive(path, n.href))?.key ?? "nav.dashboard")}</span>

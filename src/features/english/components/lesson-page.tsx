@@ -110,7 +110,7 @@ export function LessonPage({ id }: { id: string }) {
               </Button>
               {phase.passed && nextLesson && (
                 <Button asChild>
-                  <Link href={`/english/lesson/${nextLesson.id}`}>
+                  <Link href={`/english/lesson?id=${nextLesson.id}`}>
                     {t("en.continue")} <ArrowRight />
                   </Link>
                 </Button>

@@ -61,7 +61,7 @@ export function GymPage() {
     setBusy(true);
     try {
       const w = await startWorkout(planId, planId ? "" : t("gym.untitled"));
-      router.push(`/gym/workout/${w.id}`);
+      router.push(`/gym/workout?id=${w.id}`);
     } finally {
       setBusy(false);
     }
@@ -87,7 +87,7 @@ export function GymPage() {
                 </p>
               </div>
               <Button asChild>
-                <Link href={`/gym/workout/${view.active.id}`}>
+                <Link href={`/gym/workout?id=${view.active.id}`}>
                   <Play /> {t("gym.resume")}
                 </Link>
               </Button>
@@ -161,7 +161,7 @@ export function GymPage() {
                       </p>
                     ))}
                     {done.map((w) => (
-                      <Link key={w.id} href={`/gym/workout/${w.id}`} className="flex items-center justify-center gap-0.5 text-[10px] text-emerald-600">
+                      <Link key={w.id} href={`/gym/workout?id=${w.id}`} className="flex items-center justify-center gap-0.5 text-[10px] text-emerald-600">
                         <Check className="size-3" /> {workoutMinutes(w)}′
                       </Link>
                     ))}
@@ -179,7 +179,7 @@ export function GymPage() {
             <ul className="divide-y divide-border">
               {view.recent.map(({ w, sets, volume }) => (
                 <li key={w.id}>
-                  <Link href={`/gym/workout/${w.id}`} className="flex items-center gap-3 py-2.5 hover:opacity-80" data-testid="recent-workout">
+                  <Link href={`/gym/workout?id=${w.id}`} className="flex items-center gap-3 py-2.5 hover:opacity-80" data-testid="recent-workout">
                     <span className="w-20 shrink-0 text-xs text-muted-foreground">{format(new Date(w.started_at), "EEE d/M", { locale: loc })}</span>
                     <span className="min-w-0 flex-1 truncate text-sm font-medium">{w.title || t("gym.untitled")}</span>
                     <span className="text-xs tabular-nums text-muted-foreground">
@@ -199,7 +199,7 @@ export function GymPage() {
             <ul className="space-y-1">
               {view.best1rm.slice(0, 8).map((p) => (
                 <li key={p.id}>
-                  <Link href={`/gym/exercises/${p.exercise_id}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-muted">
+                  <Link href={`/gym/exercises/detail?id=${encodeURIComponent(p.exercise_id)}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-muted">
                     <span className="flex-1 truncate">{ex.byId.get(p.exercise_id)?.name ?? t("gym.unknownExercise")}</span>
                     <span className="font-semibold tabular-nums">{p.value} kg</span>
                     <span className="text-[11px] text-muted-foreground">1RM</span>

@@ -16,7 +16,7 @@ const check = (page: Page) => page.getByRole("button", { name: "Kiểm tra" }).c
 const next = (page: Page) => page.getByRole("button", { name: "Tiếp", exact: true }).click();
 
 async function playLessonB1(page: Page, firstWrong = false) {
-  await page.goto("/english/lesson/b1-1-1");
+  await page.goto("/english/lesson?id=b1-1-1");
   await page.getByRole("button", { name: "Bắt đầu" }).click();
   // 1 multiple choice
   await page.getByRole("radio", { name: firstWrong ? "commute" : "commutes", exact: true }).click();

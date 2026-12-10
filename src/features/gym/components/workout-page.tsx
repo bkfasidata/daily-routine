@@ -179,7 +179,7 @@ export function WorkoutPage({ id }: { id: string }) {
                   {prev.length > 0 && ` · ${t("gym.lastTime")}: ${prev.map((p) => `${p.weight_kg}×${p.reps}`).join(", ")}`}
                 </p>
               </div>
-              <Link href={`/gym/exercises/${exId}`} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted" aria-label={info?.name}>
+              <Link href={`/gym/exercises/detail?id=${encodeURIComponent(exId)}`} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted" aria-label={info?.name}>
                 <Info className="size-4" />
               </Link>
               <button className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted" aria-label={t("gym.removeExercise")} onClick={() => removeExerciseFromWorkout(w.id, exId)}>

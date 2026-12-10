@@ -102,7 +102,7 @@ export function ReadingPage() {
           {shown.map((b) => {
             const pct = Math.round(progressPct(b) * 100);
             return (
-              <Link key={b.id} href={`/reading/${b.id}`} data-testid="book-card">
+              <Link key={b.id} href={`/reading/book?id=${b.id}`} data-testid="book-card">
                 <Card className="h-full p-3 transition hover:-translate-y-0.5 hover:shadow-md">
                   <BookCover book={b} />
                   <h3 className="mt-2 line-clamp-2 text-sm font-semibold leading-snug">{b.title}</h3>

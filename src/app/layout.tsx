@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "@/components/app/providers";
+import { asset } from "@/lib/base-path";
 
 export const metadata: Metadata = {
   title: { default: "LifeUp", template: "%s · LifeUp" },
   description: "Daily routine, habits and personal growth",
   applicationName: "LifeUp",
   appleWebApp: { capable: true, title: "LifeUp", statusBarStyle: "default" },
-  icons: { icon: "/icon.svg", apple: "/icon-192.png" },
+  icons: { icon: asset("/icon.svg"), apple: asset("/icon-192.png") },
 };
 
 export const viewport: Viewport = {
