@@ -117,7 +117,7 @@ export function PlacementPage() {
               </Button>
               {firstLesson && (
                 <Button asChild>
-                  <Link href={`/english/lesson/${firstLesson.id}`}>
+                  <Link href={`/english/lesson?id=${firstLesson.id}`}>
                     {t("en.startLevel", { l: result.level })} <ArrowRight />
                   </Link>
                 </Button>

@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import { Branch, ZenStones } from "@/components/ui/botanical";
 import { useRouter } from "next/navigation";
@@ -57,7 +58,7 @@ export default function LoginPage() {
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="relative w-full max-w-md rounded-3xl border border-border/70 bg-card p-6 shadow-soft sm:p-8">
         <div className="mb-6 flex items-center justify-between">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon.svg" alt="LifeUp" className="size-11" />
+          <img src={asset("/icon.svg")} alt="LifeUp" className="size-11" />
           <div className="flex rounded-xl bg-muted p-1 text-xs">
             {(["vi", "en"] as const).map((l) => (
               <button key={l} onClick={() => setLocale(l)} className={`rounded-lg px-2.5 py-1 font-medium ${locale === l ? "bg-card shadow-sm" : "text-muted-foreground"}`}>

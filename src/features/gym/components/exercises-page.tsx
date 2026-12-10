@@ -152,7 +152,7 @@ export function ExercisesPage() {
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {shown.map((e) => (
-            <Link key={e.id} href={`/gym/exercises/${e.id}`} data-testid="exercise-card">
+            <Link key={e.id} href={`/gym/exercises/detail?id=${encodeURIComponent(e.id)}`} data-testid="exercise-card">
               <Card className="h-full p-3 transition hover:-translate-y-0.5 hover:shadow-md">
                 <MuscleMap fill={exerciseFill(e.muscle, e.secondary)} className="h-24" />
                 <p className="mt-2 line-clamp-2 text-sm font-semibold leading-snug">{e.name}</p>
@@ -173,7 +173,7 @@ export function ExercisesPage() {
           <ExerciseForm
             onDone={(id) => {
               setCreating(false);
-              if (id) router.push(`/gym/exercises/${id}`);
+              if (id) router.push(`/gym/exercises/detail?id=${encodeURIComponent(id)}`);
             }}
           />
         )}

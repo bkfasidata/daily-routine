@@ -216,7 +216,7 @@ export function PlansPage() {
                   variant="secondary"
                   onClick={async () => {
                     const w = await startWorkout(p.id);
-                    router.push(`/gym/workout/${w.id}`);
+                    router.push(`/gym/workout?id=${w.id}`);
                   }}
                 >
                   <Play /> {t("gym.startWorkout")}

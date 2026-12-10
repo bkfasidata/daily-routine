@@ -22,7 +22,7 @@ export function HabitCheck({ habit, log, date, compact, streak }: { habit: Habit
       <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `${habit.color}22`, color: habit.color }}>
         <DynIcon name={habit.icon} className="size-4" />
       </span>
-      <Link href={`/habits/${habit.id}`} className="min-w-0 flex-1">
+      <Link href={`/habits/detail?id=${habit.id}`} className="min-w-0 flex-1">
         <p className={cn("truncate text-sm font-medium", done && "text-muted-foreground")}>{habit.name}</p>
         <p className="text-xs text-muted-foreground">
           {rest

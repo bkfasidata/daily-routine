@@ -48,7 +48,7 @@ test("gym: plan → workout → rest timer → finish → PR, XP counted once", 
   // today's plan → start
   await page.goto("/gym");
   await page.getByRole("button", { name: "Bắt đầu tập" }).first().click();
-  await expect(page).toHaveURL(/\/gym\/workout\//);
+  await expect(page).toHaveURL(/\/gym\/workout\?id=/);
   await expect(page.getByTestId("exercise-block")).toHaveCount(1);
   await expect(page.getByLabel("Rep 2")).toHaveValue("8");
   await logSets(page);
@@ -57,20 +57,20 @@ test("gym: plan → workout → rest timer → finish → PR, XP counted once", 
   await expect(page.getByTestId("recent-workout")).toHaveCount(1);
   expect(await totalXp(page)).toBe(40);
 
-  await page.goto("/gym/exercises/bench-press");
+  await page.goto("/gym/exercises/detail?id=bench-press");
   await expect(page.getByTestId("pr-max_weight")).toContainText("60");
 
   // second session: heavier = new records
   await page.goto("/gym");
   await page.getByRole("button", { name: "Bắt đầu tập" }).first().click();
-  await expect(page).toHaveURL(/\/gym\/workout\//);
+  await expect(page).toHaveURL(/\/gym\/workout\?id=/);
   const url = page.url();
   await logSets(page, "70");
   await page.getByRole("button", { name: "Hoàn thành" }).click();
   await expect(page.getByText(/Kỷ lục mới/).first()).toBeVisible();
   await expect(page).toHaveURL(/\/gym$/);
   expect(await totalXp(page)).toBe(125); // 40 + 40 + 3 records (weight, 1RM, session volume) × 15
-  await page.goto("/gym/exercises/bench-press");
+  await page.goto("/gym/exercises/detail?id=bench-press");
   await expect(page.getByTestId("pr-max_weight")).toContainText("70");
 
   // deleting that workout takes its XP back and restores the old record
@@ -79,7 +79,7 @@ test("gym: plan → workout → rest timer → finish → PR, XP counted once", 
   await page.getByRole("button", { name: /Bấm lần nữa để xóa/ }).click();
   await expect(page).toHaveURL(/\/gym$/);
   expect(await totalXp(page)).toBe(40);
-  await page.goto("/gym/exercises/bench-press");
+  await page.goto("/gym/exercises/detail?id=bench-press");
   await expect(page.getByTestId("pr-max_weight")).toContainText("60");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

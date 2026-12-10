@@ -109,7 +109,7 @@ export function HabitsPage() {
                   <span className="grid size-11 place-items-center rounded-2xl" style={{ background: `${h.color}22`, color: h.color }}>
                     <DynIcon name={h.icon} className="size-5" />
                   </span>
-                  <Link href={`/habits/${h.id}`} className="min-w-0 flex-1">
+                  <Link href={`/habits/detail?id=${h.id}`} className="min-w-0 flex-1">
                     <h3 className="truncate font-semibold">{h.name}</h3>
                     <p className="text-xs text-muted-foreground">
                       {frequencyLabel(h, t, dow)}

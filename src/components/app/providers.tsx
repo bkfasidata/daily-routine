@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/base-path";
 import { useEffect } from "react";
 import { Toaster } from "sonner";
 import { usePrefs } from "@/lib/stores";
@@ -29,7 +30,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     void initSession();
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register(asset("/sw.js")).catch(() => {});
     }
   }, []);
   return (
