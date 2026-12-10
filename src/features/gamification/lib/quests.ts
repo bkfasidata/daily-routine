@@ -16,20 +16,20 @@ export interface QuestDef {
 
 const DAILY: QuestDef[] = [
   { code: "d_tasks3", period: "daily", metric: "tasks", target: 3, title: { vi: "Hoàn thành 3 công việc", en: "Complete 3 tasks" } },
-  { code: "d_habits_all", period: "daily", metric: "all_habits", target: 1, title: { vi: "Check-in mọi thói quen hôm nay", en: "Check in every habit today" } },
+  { code: "d_focus60", period: "daily", metric: "focus", target: 60, title: { vi: "60 phút gym hoặc tiếng Anh", en: "60 min of gym or English" } },
   { code: "d_xp100", period: "daily", metric: "xp", target: 100, title: { vi: "Kiếm 100 XP", en: "Earn 100 XP" } },
-  { code: "d_focus30", period: "daily", metric: "focus", target: 30, title: { vi: "30 phút gym, đọc hoặc tiếng Anh", en: "30 min of gym, reading or English" } },
+  { code: "d_focus30", period: "daily", metric: "focus", target: 30, title: { vi: "30 phút gym hoặc tiếng Anh", en: "30 min of gym or English" } },
   { code: "d_tasks5", period: "daily", metric: "tasks", target: 5, title: { vi: "Hoàn thành 5 công việc", en: "Complete 5 tasks" } },
 ];
 const WEEKLY: QuestDef[] = [
   { code: "w_tasks15", period: "weekly", metric: "tasks", target: 15, title: { vi: "Hoàn thành 15 công việc trong tuần", en: "Complete 15 tasks this week" } },
-  { code: "w_checkins20", period: "weekly", metric: "checkins", target: 20, title: { vi: "20 lần check-in thói quen", en: "20 habit check-ins" } },
-  { code: "w_focus180", period: "weekly", metric: "focus", target: 180, title: { vi: "180 phút gym, đọc, tiếng Anh", en: "180 min of gym, reading, English" } },
+  { code: "w_xp700", period: "weekly", metric: "xp", target: 700, title: { vi: "Kiếm 700 XP trong tuần", en: "Earn 700 XP this week" } },
+  { code: "w_focus180", period: "weekly", metric: "focus", target: 180, title: { vi: "180 phút gym và tiếng Anh", en: "180 min of gym and English" } },
 ];
 const MONTHLY: QuestDef[] = [
   { code: "m_xp3000", period: "monthly", metric: "xp", target: 3000, title: { vi: "Kiếm 3.000 XP trong tháng", en: "Earn 3,000 XP this month" } },
   { code: "m_tasks60", period: "monthly", metric: "tasks", target: 60, title: { vi: "Hoàn thành 60 công việc", en: "Complete 60 tasks" } },
-  { code: "m_focus900", period: "monthly", metric: "focus", target: 900, title: { vi: "900 phút gym, đọc, tiếng Anh", en: "900 min of gym, reading, English" } },
+  { code: "m_focus900", period: "monthly", metric: "focus", target: 900, title: { vi: "900 phút gym và tiếng Anh", en: "900 min of gym and English" } },
 ];
 
 function hash(s: string) {

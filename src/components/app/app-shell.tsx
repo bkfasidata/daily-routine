@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Award, BookOpen, CalendarDays, Cloud, Dumbbell, CloudOff, HardDrive, Languages, LayoutDashboard, ListTodo, Loader2, MoreHorizontal, Plus, Repeat, Settings,
-  StickyNote, Timer, TriangleAlert,
+  Award, CalendarDays, Cloud, Dumbbell, CloudOff, HardDrive, Languages, LayoutDashboard, ListTodo, Loader2, MoreHorizontal, Plus, Settings,
+   Timer, TriangleAlert,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Branch } from "@/components/ui/botanical";
@@ -24,9 +24,6 @@ const NAV: Array<{ href: string; key: MessageKey; icon: React.ComponentType<{ cl
   { href: "/", key: "nav.dashboard", icon: LayoutDashboard },
   { href: "/calendar", key: "nav.calendar", icon: CalendarDays },
   { href: "/tasks", key: "nav.tasks", icon: ListTodo },
-  { href: "/habits", key: "nav.habits", icon: Repeat },
-  { href: "/notes", key: "nav.notes", icon: StickyNote },
-  { href: "/reading", key: "nav.reading", icon: BookOpen },
   { href: "/gym", key: "nav.gym", icon: Dumbbell },
   { href: "/english", key: "nav.english", icon: Languages },
   { href: "/achievements", key: "nav.achievements", icon: Award },
@@ -91,8 +88,6 @@ export function QuickAddMenu({ align = "right" }: { align?: "right" | "center" }
   }, []);
   const items = [
     { k: "task" as const, label: t("quick.task"), icon: ListTodo },
-    { k: "habit" as const, label: t("quick.habit"), icon: Repeat },
-    { k: "note" as const, label: t("quick.note"), icon: StickyNote },
     { k: "time" as const, label: t("quick.time"), icon: Timer },
   ];
   return (
@@ -150,8 +145,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  const mobileMain = NAV.filter((n) => ["/", "/calendar", "/habits", "/english"].includes(n.href));
-  const mobileMore = NAV.filter((n) => !["/", "/calendar", "/habits", "/english"].includes(n.href));
+  const mobileMain = NAV.filter((n) => ["/", "/tasks", "/gym", "/english"].includes(n.href));
+  const mobileMore = NAV.filter((n) => !["/", "/tasks", "/gym", "/english"].includes(n.href));
 
   return (
     <div className="flex min-h-dvh">

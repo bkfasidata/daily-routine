@@ -63,7 +63,7 @@ export function TimeLogForm({ onDone, defaultActivity = "english" }: { onDone: (
   );
 }
 
-const METRICS: GoalMetric[] = ["xp", "tasks_done", "habit_checkins", "minutes_gym", "minutes_reading", "minutes_english", "books_finished", "pages_read", "words_learned", "lessons_done"];
+const METRICS: GoalMetric[] = ["xp", "tasks_done", "minutes_gym", "minutes_english", "words_learned", "lessons_done"];
 
 export function GoalForm({ onDone }: { onDone: () => void }) {
   const t = useT();

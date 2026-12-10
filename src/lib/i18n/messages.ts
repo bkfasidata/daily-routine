@@ -48,7 +48,7 @@ const vi = {
     todo: "Cần làm",
     noTodo: "Không còn việc nào. Thêm việc mới để bắt đầu.",
     dailyGoal: "Mục tiêu hôm nay",
-    dailyGoalHint: "việc và thói quen đã xong",
+    dailyGoalHint: "công việc đã xong",
     streak: "Chuỗi ngày",
     longest: "Dài nhất",
     freezes: "Streak Freeze",
@@ -560,7 +560,7 @@ const en: Messages = {
   quick: { title: "Quick add", task: "Task", habit: "Habit", time: "Log time", note: "Note" },
   dash: {
     tagline: "Small steps, every day", schedule: "Today's schedule", noSchedule: "Nothing scheduled by time today.", todo: "To do", noTodo: "All clear. Add a task to get started.",
-    dailyGoal: "Today's goal", dailyGoalHint: "tasks and habits done", streak: "Day streak", longest: "Longest", freezes: "Streak Freeze",
+    dailyGoal: "Today's goal", dailyGoalHint: "tasks done", streak: "Day streak", longest: "Longest", freezes: "Streak Freeze",
     totalXp: "Total XP", level: "Level", toNext: "to next level", time: "Time today", gym: "Gym", reading: "Reading", english: "English",
     goals: "Goals", noGoals: "No weekly, monthly or yearly goals yet.", addGoal: "Add goal", activity7: "7-day activity", activity30: "30 days",
     habitsToday: "Today's habits", noHabits: "No habits yet.", quests: "Quests", claim: "Claim", claimed: "Claimed",

@@ -45,23 +45,13 @@ test("local mode: create a task, complete it, XP is granted exactly once", async
   await expect(page.getByText("Chuẩn bị báo cáo tuần").first()).toBeVisible();
 });
 
-test("habit: create from a suggestion, check in, see streak and heatmap", async ({ page }) => {
+test("navigation only offers tasks, gym and English modules", async ({ page }) => {
   await startLocal(page);
-  await openQuick(page, /^Thói quen$/);
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "Lập kế hoạch ngày" }).click();
-  await dialog.getByRole("button", { name: "Lưu" }).click();
-  await expect(dialog).toBeHidden();
-
-  const habits = page.locator("section", { has: page.getByRole("heading", { name: "Thói quen hôm nay" }) });
-  await habits.getByRole("button", { name: "Lập kế hoạch ngày" }).click();
-  await expect.poll(() => totalXp(page)).toBe(30); // 10 check-in + 20 all-habits bonus
-
-  await page.goto("/habits");
-  await expect(page.getByRole("heading", { name: "Lập kế hoạch ngày" })).toBeVisible();
-  await expect(page.getByText("🔥 1")).toBeVisible();
-  await page.getByRole("link", { name: /Lập kế hoạch ngày/ }).first().click();
-  await expect(page.getByRole("img", { name: "Heatmap" })).toBeVisible();
+  const vp = page.viewportSize()!;
+  const nav = vp.width >= 768 ? page.locator("aside nav") : page.locator("nav.fixed");
+  for (const name of ["Hôm nay", "Gym", "Tiếng Anh"]) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
+  for (const name of ["Thói quen", "Ghi chú", "Đọc sách"]) await expect(page.getByRole("link", { name, exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Thói quen hôm nay" })).toHaveCount(0);
 });
 
 test("scheduled task shows on the dashboard timeline and in the calendar", async ({ page }) => {
@@ -93,18 +83,4 @@ test("settings: switch to English and dark mode", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Profile" })).toBeVisible();
   await page.getByRole("button", { name: "Dark", exact: true }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
-});
-
-test("quick note is saved and searchable", async ({ page }) => {
-  await startLocal(page);
-  await openQuick(page, /^Ghi chú$/);
-  const dialog = page.getByRole("dialog");
-  await dialog.getByPlaceholder(/Markdown/).fill("# Ý tưởng\n- [ ] Học từ vựng Automation");
-  await dialog.getByRole("button", { name: "Lưu" }).click();
-  await expect(dialog).toBeHidden();
-  await page.goto("/notes");
-  await page.getByLabel("Tìm trong ghi chú").fill("automation");
-  await expect(page.getByRole("heading", { name: "Ý tưởng", level: 3 })).toBeVisible();
-  await page.getByLabel("Tìm trong ghi chú").fill("khong co gi");
-  await expect(page.getByText("Không tìm thấy ghi chú phù hợp.")).toBeVisible();
 });
